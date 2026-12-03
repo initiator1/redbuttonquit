@@ -35,7 +35,7 @@ NOTARY_PROFILE = RedButtonQuit
 VERSION := $(shell /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" $(APP_NAME)/Supporting/Info.plist 2>/dev/null || echo "1.0.0")
 BUILD_NUMBER := $(shell /usr/libexec/PlistBuddy -c "Print CFBundleVersion" $(APP_NAME)/Supporting/Info.plist 2>/dev/null || echo "1")
 
-.PHONY: all build debug release run install reset-permission test archive export notarize staple dmg clean help
+.PHONY: all build debug release run install reset-permission test test-cli archive export notarize staple dmg clean help
 
 all: build
 
@@ -49,6 +49,7 @@ help:
 	@echo "  make install     - Install to /Applications (keeps Accessibility grant)"
 	@echo "  make reset-permission - Clear the Accessibility grant and relaunch"
 	@echo "  make test        - Run tests"
+	@echo "  make test-cli    - Run Core tests with only the Command Line Tools (no Xcode)"
 	@echo "  make archive     - Create xcarchive"
 	@echo "  make export      - Export app from archive"
 	@echo "  make notarize    - Notarize the app"
@@ -113,6 +114,17 @@ test:
 	xcodebuild test -project $(PROJECT) \
 		-scheme $(SCHEME) \
 		-destination 'platform=macOS'
+
+# Core tests without Xcode: Command Line Tools + Swift Testing, with the XCTest files run through a
+# small shim. Covers RedButtonQuit/Core only and does not replace `make test`.
+# Select Swift Testing tests with swift test arguments in TEST_ARGS, e.g.
+#   make test-cli TEST_ARGS="--filter WindowEventHandlerTests"
+# and XCTest methods with an extended regex on "Class.method" in XCTEST_FILTER, e.g.
+#   make test-cli XCTEST_FILTER=QuitHistoryStoreTests
+# (XCTest methods are argument cases of one Swift Testing test, so --filter cannot pick them).
+# A run in which no test ran fails. See Tools/CLTTests and CLAUDE.md "Testing Notes".
+test-cli:
+	@XCTEST_FILTER="$(XCTEST_FILTER)" Tools/CLTTests/test-cli.sh $(TEST_ARGS)
 
 # Archive for distribution
 archive:

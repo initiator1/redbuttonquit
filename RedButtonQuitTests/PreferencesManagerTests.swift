@@ -2,12 +2,17 @@ import XCTest
 @testable import RedButtonQuit
 
 final class PreferencesManagerTests: XCTestCase {
+    /// One fixed suite, emptied before and after every test. XCTest runs a class's tests one at a
+    /// time, and macOS keeps a plist in ~/Library/Preferences for every suite name ever written,
+    /// so a fresh name per test would leave a file behind per test and run.
+    static let testSuiteName = "com.redbuttonquit.tests.preferences-manager"
+
     var sut: PreferencesManager!
     var testDefaults: UserDefaults!
     var testSuiteName: String!
 
     override func setUpWithError() throws {
-        testSuiteName = "com.redbuttonquit.tests.\(UUID().uuidString)"
+        testSuiteName = Self.testSuiteName
         testDefaults = UserDefaults(suiteName: testSuiteName)
         testDefaults.removePersistentDomain(forName: testSuiteName)
 

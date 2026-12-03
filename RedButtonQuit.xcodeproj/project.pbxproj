@@ -15,6 +15,8 @@
 		A1000006233D0001 /* AppTerminationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000016233D0001 /* AppTerminationService.swift */; };
 		A100000B233D0001 /* WindowInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001D233D0001 /* WindowInspector.swift */; };
 		A100000C233D0001 /* QuitHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001E233D0001 /* QuitHistoryStore.swift */; };
+		A100000E233D0001 /* WindowEventHandlerDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000022233D0001 /* WindowEventHandlerDependencies.swift */; };
+		A100000F233D0001 /* AccessibilityMonitorDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000023233D0001 /* AccessibilityMonitorDependencies.swift */; };
 		A1000007233D0001 /* AppMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000017233D0001 /* AppMenu.swift */; };
 		A1000008233D0001 /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000018233D0001 /* PreferencesView.swift */; };
 		A1000009233D0001 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000019233D0001 /* OnboardingView.swift */; };
@@ -25,6 +27,10 @@
 		B2000002233D0001 /* AppTerminationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000012233D0001 /* AppTerminationServiceTests.swift */; };
 		B2000003233D0001 /* PreferencesManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000013233D0001 /* PreferencesManagerTests.swift */; };
 		B2000004233D0001 /* QuitHistoryStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000014233D0001 /* QuitHistoryStoreTests.swift */; };
+		B2000005233D0001 /* WindowEventHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000015233D0001 /* WindowEventHandlerTests.swift */; };
+		B2000006233D0001 /* AccessibilityNotificationRoutingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000016233D0001 /* AccessibilityNotificationRoutingTests.swift */; };
+		B2000007233D0001 /* AccessibilityMonitorWiringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000017233D0001 /* AccessibilityMonitorWiringTests.swift */; };
+		B2000008233D0001 /* WindowInspectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000018233D0001 /* WindowInspectorTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -47,6 +53,8 @@
 		A1000016233D0001 /* AppTerminationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTerminationService.swift; sourceTree = "<group>"; };
 		A100001D233D0001 /* WindowInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowInspector.swift; sourceTree = "<group>"; };
 		A100001E233D0001 /* QuitHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuitHistoryStore.swift; sourceTree = "<group>"; };
+		A1000022233D0001 /* WindowEventHandlerDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowEventHandlerDependencies.swift; sourceTree = "<group>"; };
+		A1000023233D0001 /* AccessibilityMonitorDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityMonitorDependencies.swift; sourceTree = "<group>"; };
 		A1000017233D0001 /* AppMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMenu.swift; sourceTree = "<group>"; };
 		A1000018233D0001 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
 		A1000019233D0001 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
@@ -60,6 +68,10 @@
 		B2000012233D0001 /* AppTerminationServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTerminationServiceTests.swift; sourceTree = "<group>"; };
 		B2000013233D0001 /* PreferencesManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesManagerTests.swift; sourceTree = "<group>"; };
 		B2000014233D0001 /* QuitHistoryStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuitHistoryStoreTests.swift; sourceTree = "<group>"; };
+		B2000015233D0001 /* WindowEventHandlerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowEventHandlerTests.swift; sourceTree = "<group>"; };
+		B2000016233D0001 /* AccessibilityNotificationRoutingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityNotificationRoutingTests.swift; sourceTree = "<group>"; };
+		B2000017233D0001 /* AccessibilityMonitorWiringTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityMonitorWiringTests.swift; sourceTree = "<group>"; };
+		B2000018233D0001 /* WindowInspectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowInspectorTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -115,7 +127,9 @@
 			children = (
 				A1000013233D0001 /* PreferencesManager.swift */,
 				A1000014233D0001 /* AccessibilityMonitor.swift */,
+				A1000023233D0001 /* AccessibilityMonitorDependencies.swift */,
 				A1000015233D0001 /* WindowEventHandler.swift */,
+				A1000022233D0001 /* WindowEventHandlerDependencies.swift */,
 				A1000016233D0001 /* AppTerminationService.swift */,
 				A100001D233D0001 /* WindowInspector.swift */,
 				A100001E233D0001 /* QuitHistoryStore.swift */,
@@ -168,6 +182,10 @@
 				B2000012233D0001 /* AppTerminationServiceTests.swift */,
 				B2000013233D0001 /* PreferencesManagerTests.swift */,
 				B2000014233D0001 /* QuitHistoryStoreTests.swift */,
+				B2000015233D0001 /* WindowEventHandlerTests.swift */,
+				B2000016233D0001 /* AccessibilityNotificationRoutingTests.swift */,
+				B2000017233D0001 /* AccessibilityMonitorWiringTests.swift */,
+				B2000018233D0001 /* WindowInspectorTests.swift */,
 			);
 			path = RedButtonQuitTests;
 			sourceTree = "<group>";
@@ -272,6 +290,8 @@
 				A1000006233D0001 /* AppTerminationService.swift in Sources */,
 				A100000B233D0001 /* WindowInspector.swift in Sources */,
 				A100000C233D0001 /* QuitHistoryStore.swift in Sources */,
+				A100000E233D0001 /* WindowEventHandlerDependencies.swift in Sources */,
+				A100000F233D0001 /* AccessibilityMonitorDependencies.swift in Sources */,
 				A1000007233D0001 /* AppMenu.swift in Sources */,
 				A1000008233D0001 /* PreferencesView.swift in Sources */,
 				A1000009233D0001 /* OnboardingView.swift in Sources */,
@@ -287,6 +307,10 @@
 				B2000002233D0001 /* AppTerminationServiceTests.swift in Sources */,
 				B2000003233D0001 /* PreferencesManagerTests.swift in Sources */,
 				B2000004233D0001 /* QuitHistoryStoreTests.swift in Sources */,
+				B2000005233D0001 /* WindowEventHandlerTests.swift in Sources */,
+				B2000006233D0001 /* AccessibilityNotificationRoutingTests.swift in Sources */,
+				B2000007233D0001 /* AccessibilityMonitorWiringTests.swift in Sources */,
+				B2000008233D0001 /* WindowInspectorTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

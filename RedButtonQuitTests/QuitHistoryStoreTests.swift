@@ -2,6 +2,9 @@ import XCTest
 @testable import RedButtonQuit
 
 final class QuitHistoryStoreTests: XCTestCase {
+    /// One fixed suite, emptied before and after every test; see PreferencesManagerTests.
+    private static let testSuiteName = "com.redbuttonquit.tests.quit-history-store"
+
     private var directoryURL: URL!
     private var testDefaults: UserDefaults!
     private var testSuiteName: String!
@@ -11,7 +14,7 @@ final class QuitHistoryStoreTests: XCTestCase {
     override func setUpWithError() throws {
         directoryURL = FileManager.default.temporaryDirectory
             .appendingPathComponent("QuitHistoryStoreTests-\(UUID().uuidString)", isDirectory: true)
-        testSuiteName = "com.redbuttonquit.history-tests.\(UUID().uuidString)"
+        testSuiteName = Self.testSuiteName
         testDefaults = UserDefaults(suiteName: testSuiteName)
         testDefaults.removePersistentDomain(forName: testSuiteName)
         preferences = PreferencesManager(
